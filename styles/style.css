@@ -138,8 +138,79 @@
 }
 
 .header_title {
+  font-family: IBM Plex mono, monospace;
+  font-size: 18px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  /* background-color: var(--bg-color); */
+  gap: 50px;
+  margin-top: 40px;
+}
+
+.main__section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main__section-title {
+  color: var(--accent-color);
+  font-family: IBM Plex mono, monospace;
+  font-size: 18px;
+}
+
+.main__section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main__section-block__title {
+  font-family: IBM Plex mono, monospace;
+  font-size: 18px;
+}
+
+.main__section-block__description {
+  color: var(--text-color);
+  font-family: IBM Plex mono, monospace;
+  font-size: 18px;
+}
+
+.main__section-images {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main__section-images__image {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-block-size: 668px;
+}
+
+.title-decor {
   color: var(--title-color);
   background-color: var(--accent-color);
   font-family: IBM Plex mono, monospace;
   font-size: 18px;
+  font-weight: bold;
+}
+
+.text-decor {
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.thin-text {
+  font-weight: lighter;
 }
