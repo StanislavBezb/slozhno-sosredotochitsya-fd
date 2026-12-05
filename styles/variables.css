@@ -2,3 +2,12 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+
+:root {
+  /* Переменные тёмной темы */
+  --theme-menu-button-text-color: #FF0070;
+  --theme-menu-button-border-color: #FF007066;
+  --tittle-color: #DB00FF;
+  --accent-color: #FF0070;
+  --title-color: #000;
+} 
