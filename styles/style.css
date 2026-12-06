@@ -145,21 +145,47 @@
 .main {
   display: flex;
   flex-direction: column;
-  /* background-color: var(--bg-color); */
   gap: 50px;
   margin-top: 40px;
 }
 
 .main__section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.main__section__concentration {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+
+}
+
+.main__section__images {
+  display: flex;
+  flex-direction: column;
+}
+
+.main__section-title__container {
+  display: flex;
 }
 
 .main__section-title {
   color: var(--accent-color);
   font-family: IBM Plex mono, monospace;
   font-size: 18px;
+}
+
+.main__section-block__container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main__section-block__container__concentration {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
 }
 
 .main__section-block {
@@ -182,12 +208,34 @@
 .main__section-images {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
 }
 
 .main__section-images__image {
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-sunset {
+  grid-area: sunset;
+}
+
+.image-ice-cream {
+  grid-area: ice-cream;
+}
+
+.image-tape {
+  grid-area: tape;
+}
+
+.image-books {
+  grid-area: books;
+}
+
+.image-street {
+  grid-area: street;
 }
 
 .footer {
@@ -213,4 +261,25 @@
 
 .thin-text {
   font-weight: lighter;
+}
+
+@media (width >= 768px) {
+  .main__section {
+    grid-template-columns: 1fr 2fr;
+  }
+  .main__section-title__container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+  .main__section-images {
+    display: grid;
+    grid-template-areas:
+    "sunset sunset ice-cream"
+    "tape books ice-cream"
+    "tape street street";
+  }
+}
+
+@media (width >= 1024px) {
+
 }
