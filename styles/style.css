@@ -18,7 +18,7 @@
   position: relative;
   /* block-size: 100vh; */
   min-block-size: 668px;
-  background-image: url("../images/cover-image-dark.png");
+  background-image: var(--background-image);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -37,7 +37,7 @@
   bottom: 10px;
   border-style: solid;
   border-width: 0 0 1px 1px;
-  border-color: var(--accent-color);
+  border-color: var(--decorated-zone-color);
   inline-size: 25px;
   block-size: 25px;
 }
@@ -49,13 +49,13 @@
   top: 10px;
   border-style: solid;
   border-width: 1px 1px 0 0;
-  border-color: var(--accent-color);
+  border-color: var(--decorated-zone-color);
   inline-size: 25px;
   block-size: 25px;
 }
 
 .header__rec {
-  display: flex;
+  display: var(--rec-visible);
   position: absolute;
   font-family: IBM Plex mono, monospace;
   color: var(--accent-color);
@@ -99,7 +99,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--theme-menu-button-text-color);
+  color: var(--button-color);
   font-family: IBM Plex mono, monospace;
   font-size: 18px;;
   text-transform: lowercase;
@@ -111,7 +111,7 @@
 
 .header__theme-menu-button:hover {
   cursor: pointer;
-  border: 1px solid var(--theme-menu-button-border-color);
+  border: 1px solid var(--button-border-hover-color);
 }
 
 .header__theme-menu-button:focus {
@@ -120,7 +120,8 @@
 }
 
 .header__theme-menu-button_active {
-  border: 1px solid var(--accent-color);
+  border: 1px solid var(--button-color-active);
+  pointer-events: none;
 }
 
 .header__nofocus-container {
@@ -131,7 +132,7 @@
 }
 
 .header__nofocus {
-  color: var(--tittle-color);
+  color: var(--title-color);
   font-family: IBM Plex mono, monospace;
   font-size: 120px;
   font-weight: bold;
@@ -142,7 +143,6 @@
 .header__title-container {
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
   align-items: end;
   margin-top: 40px;
 }
@@ -150,7 +150,15 @@
 .header_title {
   font-family: IBM Plex mono, monospace;
   font-size: 18px;
-  /* letter-spacing: 0.05em; */
+}
+
+.title-decor {
+  color: var(--title-decor-color);
+  background-color: var(--accent-color);
+  font-family: IBM Plex mono, monospace;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.33em;
 }
 
 .main {
@@ -170,13 +178,6 @@
 .main__section__concentration {
   display: flex;
   flex-direction: column;
-
-}
-
-.main__section__images {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .main__section-title__container {
@@ -184,27 +185,16 @@
 }
 
 .main__section-title {
-  color: var(--accent-color);
+  color: var(--section-title-color);
   font-family: IBM Plex mono, monospace;
   font-size: 18px;
-  /* letter-spacing: 0.05em; */
   line-height: 1.25em;
-}
-
-.main__section-title__concentration {
-  width: auto;
 }
 
 .main__section-block__container {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.main__section-block__container__concentration {
-  display: flex;
-  flex-direction: column;
-  gap: 20px; 
 }
 
 .main__section-block {
@@ -219,7 +209,6 @@
   line-height: 1.33em;
 }
 
-
 .main__section-block__description {
   color: var(--text-color);
   font-family: IBM Plex mono, monospace;
@@ -227,7 +216,23 @@
   line-height: 1.3em;
 }
 
-.main__section-images {
+.main__section__images {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main__section-title__concentration {
+  width: auto;
+}
+
+.main__section-block__container__concentration {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
+}
+
+.main__section-images__container {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -270,21 +275,12 @@
 }
 
 .footer__focus {
-  color: var(--tittle-color);
+  color: var(--title-color);
   font-family: IBM Plex mono, monospace;
   font-size: 120px;
   font-weight: bold;
   line-height: 0.8em;
   text-shadow: 4px 4px 0 var(--accent-color);
-}
-
-.title-decor {
-  color: var(--title-color);
-  background-color: var(--accent-color);
-  font-family: IBM Plex mono, monospace;
-  font-size: 18px;
-  font-weight: bold;
-  line-height: 1.33em;
 }
 
 .link {
@@ -311,6 +307,7 @@
     padding: 20px;
     min-block-size: 1024px;
   }
+
   .decorated-zone::before {
     left: 20px;
     bottom: 20px;
@@ -329,6 +326,7 @@
   .header__theme-menu {
     padding-top: 110px;
   }
+
   .header__theme-menu-list {
     padding: 0;
   }
@@ -336,48 +334,42 @@
   .header__nofocus {
     transform: translateX(-18px);
   }
+
   .header__title-container {
     margin-top: 49px;
     align-items: start;
     display: flex;
     flex-direction: row-reverse;
-
-    /* display: grid;
-    grid-template-columns: 1fr 1fr;
-    direction: rtl; */
   }
+
   .header_title {
-    /* direction: ltr; */
     width: 50%;
   }
+
   .main {
     padding: 20px;
     margin-top: 40px;
     gap: 80px;
   }
+
   .main__section {
     grid-template-columns: 1fr 2fr;
   }
+
   .main__section-title__container {
     display: grid;
     grid-template-columns: 1fr 2fr;
   }
-  /* .main__section-title {
-    inline-size: min-content;
-  } */
+
   .main__section-title__concentration {
     width: 80%;
   }
-
-  /* .main__section-block__description {
-    line-height: 1.3em;
-  } */
 
   .main__section__images {
     gap: 20px;
   }
 
-  .main__section-images {
+  .main__section-images__container {
     display: grid;
     grid-template-areas:
     "sunset sunset ice-cream"
@@ -385,9 +377,11 @@
     "tape street street";
     gap: 20px;
   }
+
   .footer {
     min-block-size: 1024px;
   }
+
   .title-decor {
     line-height: 1.3em;
   }
@@ -397,33 +391,41 @@
   .header {
     min-block-size: 768px;
   }
+
   .header__theme-menu {
     justify-content: start;
     align-items: center;
     padding-top: 0;
   }
+
   .header__theme-menu-list {
     flex-direction: row;
   }
+
   .header__nofocus {
     font-size: 157px;
   }
+
   .header__title-container {
     margin-top: 58px;
   }
+
   .main__section-block__container {
     transform: translate(-6px);
     width: 101%;
   }
+
   .main__section-block__container__concentration {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     transform: translate(0);
     width: 100%;
   }
+
   .footer {
     min-block-size: 768px;
   }
+  
   .footer__focus {
     font-size: 157px;
   }

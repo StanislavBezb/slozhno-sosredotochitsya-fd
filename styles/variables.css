@@ -5,11 +5,16 @@
 
 :root {
   /* Переменные тёмной темы */
-  --theme-menu-button-text-color: #FF0070;
-  --theme-menu-button-border-color: #FF007066;
-  --tittle-color: #DB00FF;
+  --background-image: url("../images/cover-image-dark.png");
+  --rec-visible: flex;
+  --button-border-hover-color: #FF007066;
+  --button-color: #FF0070;
+  --button-color-active: #FF0070;
+  --decorated-zone-color: #FF0070;
+  --title-color: #DB00FF;
   --accent-color: #FF0070;
-  --title-color: #000;
+  --section-title-color: #FF0070;
+  --title-decor-color: #000;
   --text-color: #F1B2CE;
   --bg-color: #000028;
 } 
