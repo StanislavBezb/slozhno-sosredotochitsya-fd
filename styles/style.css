@@ -3,7 +3,10 @@
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
   block-size: 100vh;
-  background-color: var(--bg-color);
+  background-image: var(--background-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
@@ -12,10 +15,7 @@
   grid-template-rows: 1fr 1fr 1fr;
   position: relative;
   min-block-size: 668px;
-  background-image: var(--background-image);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  block-size: 100vh;
   padding: 10px;
 }
 
@@ -103,8 +103,8 @@
   border: 1px solid var(--button-border-hover-color);
 }
 
-.header__theme-menu-button:focus {
-  text-decoration: underline;
+.header__theme-menu-button:focus-visible {
+  border-bottom: 1px solid var(--button-color);
   outline: none;
 }
 
@@ -123,7 +123,7 @@
 .header__nofocus {
   color: var(--title-color);
   font-family: IBM Plex mono, monospace;
-  font-size: 120px;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   font-weight: bold;
   line-height: 0.8em;
   text-shadow: 4px 4px 0 var(--accent-color);
@@ -164,11 +164,10 @@
   display: flex;
 }
 
-.main__section-title {
+.main__title {
   color: var(--section-title-color);
   font-family: IBM Plex mono, monospace;
   font-size: 18px;
-  line-height: 1.25em;
 }
 
 .main__section-block__container {
@@ -181,12 +180,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.main__section-block__title {
-  font-family: IBM Plex mono, monospace;
-  font-size: 18px;
-  line-height: 1.33em;
 }
 
 .main__section-block__description {
@@ -204,12 +197,6 @@
 
 .main__section-title__concentration {
   width: auto;
-}
-
-.main__section-block__container__concentration {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 .main__section-images__container {
@@ -246,18 +233,19 @@
 }
 
 .footer {
-  margin-top: 28px;
+  margin-top: 24px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   min-block-size: 668px;
+  block-size: 100vh;
 }
 
 .footer__focus {
   color: var(--title-color);
   font-family: IBM Plex mono, monospace;
-  font-size: 120px;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   font-weight: bold;
   line-height: 0.8em;
   text-shadow: 4px 4px 0 var(--accent-color);
@@ -269,10 +257,10 @@
 }
 
 .link:hover {
-  text-decoration: underline;
+  border-bottom: 1px solid var(--text-color);
 }
 
-.link:focus {
+.link:focus-visible {
   text-decoration: underline;
   outline: 1px solid;
 }
@@ -321,6 +309,7 @@
   }
 
   .header__nofocus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
     transform: translateX(-18px);
   }
 
@@ -360,6 +349,7 @@
 
   .main__section-images__container {
     display: grid;
+    grid-template-rows: max(192px) max(230px) max(318px);
     grid-template-areas:
     "sunset sunset ice-cream"
     "tape books ice-cream"
@@ -369,10 +359,21 @@
 
   .footer {
     min-block-size: 1024px;
+    margin-top: 40px;
+  }
+
+  .footer__focus {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
 
   .title-decor {
     line-height: 1.3em;
+  }
+
+  .three-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 }
 
@@ -392,7 +393,7 @@
   }
 
   .header__nofocus {
-    font-size: 157px;
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
 
   .header__title-container {
@@ -404,11 +405,15 @@
     width: 101%;
   }
 
-  .main__section-block__container__concentration {
+  .three-columns {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     transform: translate(0);
     width: 100%;
+  }
+
+  .main__section-images__container {
+    grid-template-rows: max(260px) max(315px) max(433px);
   }
 
   .footer {
@@ -416,6 +421,6 @@
   }
 
   .footer__focus {
-    font-size: 157px;
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
 }
